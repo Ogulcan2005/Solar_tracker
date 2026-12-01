@@ -20,11 +20,16 @@ class SolarMeasurement extends Model
     ];
 
     protected $fillable = [
+        'measurement_time',
         'position',
         'angle',
         'power_watt',
         'energy_wh',
         'motor_power_watt',
         'net_power_watt',
+        'actuator_1_power_watt',
+        'actuator_2_power_watt',
+        'wind_speed_kmh',
+        'status',
     ];
 }

@@ -2,5 +2,4 @@
 <div class="dashboard-cards">
     @include('dashboard.cards.opbrengst')
     @include('dashboard.cards.motorverbruik')
-    @include('dashboard.cards.netto-resultaat')
 </div>

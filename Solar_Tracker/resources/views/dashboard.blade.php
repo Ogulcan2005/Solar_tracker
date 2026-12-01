@@ -26,7 +26,6 @@
 
 @section('content')
     {{-- Elk dashboardonderdeel staat in een eigen Blade-view om wijzigingen overzichtelijk te houden. --}}
-    @include('dashboard.blocks.intro')
     @include('dashboard.blocks.status')
     @include('dashboard.blocks.position')
     @include('dashboard.blocks.energy')
