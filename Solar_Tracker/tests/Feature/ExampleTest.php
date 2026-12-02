@@ -1,6 +1,7 @@
 <?php
 
-namespace Tests\Feature;
+it('returns a successful response', function () {
+    $response = $this->get('/');
 
 use App\Models\SolarMeasurement;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -34,3 +35,5 @@ class ExampleTest extends TestCase
             ->assertSee('Opbrengst');
     }
 }
+    $response->assertStatus(200);
+});
