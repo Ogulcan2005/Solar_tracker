@@ -56,6 +56,15 @@
                     <p class="text-lg font-semibold leading-tight">Solar Tracker · Dashboard</p>
                 </div>
             </div>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button
+                    type="submit"
+                    class="rounded-xl border border-[var(--esg-gold)] px-4 py-2 text-sm font-semibold text-[var(--esg-gold)] transition-colors hover:bg-[var(--esg-gold)] hover:text-[var(--esg-petrol)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                    Uitloggen
+                </button>
+            </form>
         </div>
     </header>
 
