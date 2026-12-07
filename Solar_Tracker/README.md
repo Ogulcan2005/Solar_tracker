@@ -1,58 +1,47 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Solar Tracker
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Solar Tracker toont meetgegevens van een zonnepaneel in een ESG-dashboard. De applicatie gebruikt Laravel, MySQL en Vite.
 
-## About Laravel
+## Bugrapport: inlogsysteem verdwenen na dashboardmerge
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Status:** Opgelost in de huidige ontwikkelbranch; nog niet opgenomen in een formele release.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Veld | Gegevens |
+|---|---|
+| Gevonden op | 4 december 2026 |
+| Gevonden door | Tester/gebruiker; naam niet vastgelegd |
+| Getroffen versie | Dashboardmerge PR #4, commit `c367be4` (geen releasetag; laatste formele tag is `v.0.2`) |
+| Opgelost door | `Ogulcan2005`, volgens de auteur van herstelcommit `ee07f95` |
+| Opgelost in | Branch `test_3`, commit `ee07f95`; nog niet formeel gereleased |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Omschrijving en oorzaak
 
-## Learning Laravel
+Na het samenvoegen van de dashboardbranch werkte het inlogsysteem niet meer. Dit gebeurde niet automatisch door het aanmaken van een branch: de dashboardbranch bevatte expliciete wijzigingen die authenticatie verwijderden.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Commit `cc031d9` (`Verwijder ongebruikte authenticatietabellen`) ging ervan uit dat de dashboardapp geen gebruikersaccounts of wachtwoordherstel nodig had. De daaropvolgende dashboardmerge verwijderde onder andere de authenticatieroutes, controllers, views en tests. Ook werd een migratie toegevoegd die de tabellen `users` en `password_reset_tokens` verwijderde. Die aanname paste niet bij de gewenste applicatie, waarin gebruikers moeten kunnen inloggen.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Daarnaast verwijderde de merge `laravel/breeze` uit `require-dev` in `composer.json` en uit `composer.lock`. Daardoor installeerde `composer install` Breeze niet meer en moest het pakket opnieuw worden toegevoegd/geïnstalleerd voordat Breeze-opdrachten beschikbaar waren. De Breeze-gegenereerde authenticatiebestanden waren in dezelfde merge ook verwijderd.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Stappen om te reproduceren
 
-## Agentic Development
+1. Checkout de getroffen dashboardmerge, commit `c367be4` (PR #4).
+2. Voer `composer install` uit; `laravel/breeze` wordt niet geïnstalleerd en de Breeze-opdracht is niet beschikbaar.
+3. Start de applicatie en open `/login` of `/register`.
+4. De login- en registratieroutes zijn niet beschikbaar.
+5. Voer de migraties uit en controleer de database: de migratie voor het verwijderen van authenticatietabellen verwijdert `users` en `password_reset_tokens`.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Verwacht gedrag
 
-```bash
-composer require laravel/boost --dev
+- De login- en registratieroutes zijn beschikbaar.
+- Een geldige login maakt de gebruiker geauthenticeerd en brengt die naar het ESG-dashboard.
+- De authenticatietabellen blijven aanwezig.
 
-php artisan boost:install
-```
+### Werkelijk gedrag
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+`laravel/breeze` was uit Composer verwijderd en de login- en registratieroutes en bijbehorende gegenereerde bestanden waren verwijderd. Na uitvoering van de betreffende migratie ontbraken ook de tabellen die registratie en login nodig hebben.
 
-## Contributing
+### Oplossing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+In commit `ee07f95` is `laravel/breeze` weer aan Composer toegevoegd en zijn de authenticatieroutes, controllers, views en tests teruggezet. De dashboardroute gebruikt de ESG-dashboardcontroller, en de migratie die authenticatietabellen verwijderde is uit de branch verwijderd.
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+De repository bevat geen formele releasetag voor deze oplossing. De releaseversie waarin de fix wordt uitgebracht moet worden ingevuld zodra die release is gemaakt.
