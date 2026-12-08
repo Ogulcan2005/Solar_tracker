@@ -53,7 +53,7 @@
                 </div>
                 <div>
                     <p class="text-xs font-medium uppercase tracking-widest text-[var(--esg-gold)]">ESG tech</p>
-                    <p class="text-lg font-semibold leading-tight">Solar Tracker · Dashboard</p>
+                    <p class="text-lg font-semibold leading-tight">Solar Tracker · @yield('page-name', 'Dashboard')</p>
                 </div>
             </div>
             <form method="POST" action="{{ route('logout') }}">
@@ -73,7 +73,7 @@
     </main>
 
     <footer class="border-t border-[var(--esg-mist)] bg-white py-4 text-center text-xs text-[var(--esg-teal)]">
-        Voorbeeld-dashboard met dummy data · ESG tech kleuren
+        @yield('footer-note', 'Voorbeeld-dashboard met dummy data · ESG tech kleuren')
     </footer>
 
     @stack('scripts')
