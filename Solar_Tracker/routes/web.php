@@ -2,11 +2,15 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ServoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/servo', [ServoController::class, 'index'])->name('servo.index');
+Route::post('/servo/move', [ServoController::class, 'move'])->name('servo.move');
 
 Route::get('/dashboard', DashboardController::class)
     ->middleware(['auth', 'verified'])

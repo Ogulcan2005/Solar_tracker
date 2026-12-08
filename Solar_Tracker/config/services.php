@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'mqtt' => [
+        'servo' => [
+            'host' => env('MQTT_SERVO_HOST'),
+            'port' => env('MQTT_SERVO_PORT', 8883),
+            'username' => env('MQTT_SERVO_USERNAME'),
+            'password' => env('MQTT_SERVO_PASSWORD'),
+        ],
+    ],
+
 ];
