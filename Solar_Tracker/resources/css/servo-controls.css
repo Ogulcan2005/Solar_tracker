@@ -1,0 +1,191 @@
+.servo-intro,
+.servo-card {
+    border: 2px solid var(--esg-mist);
+    border-radius: 1rem;
+    background: #fff;
+    padding: 1.25rem;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+}
+
+.servo-intro {
+    margin-bottom: 1.5rem;
+}
+
+.servo-intro__badge {
+    display: inline-block;
+    border-radius: 9999px;
+    background: var(--esg-gold);
+    color: var(--esg-petrol);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1rem;
+}
+
+.servo-intro__title {
+    margin: 0.75rem 0 0;
+    color: var(--esg-petrol);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 2rem;
+}
+
+.servo-intro__description {
+    max-width: 42rem;
+    margin: 0.5rem 0 0;
+    color: var(--esg-teal);
+    font-size: 0.875rem;
+    line-height: 1.625;
+}
+
+.servo-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.servo-card__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.servo-card__number {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background: var(--esg-gold);
+    color: var(--esg-petrol);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+}
+
+.servo-card__title {
+    margin: 0;
+    color: var(--esg-petrol);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+}
+
+.servo-card__range {
+    margin: 0.25rem 0 0;
+    color: var(--esg-teal);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.servo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.servo-form__label {
+    flex: 1;
+    color: var(--esg-teal);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+}
+
+.servo-form__input {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    border: 1px solid var(--esg-mist);
+    border-radius: 0.75rem;
+    color: var(--esg-petrol);
+    padding: 0.5rem 0.75rem;
+}
+
+.servo-form__input:focus {
+    border-color: var(--esg-teal);
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(26 133 147 / 20%);
+}
+
+.servo-form__submit {
+    border-radius: 0.75rem;
+    background: var(--esg-petrol);
+    color: #fff;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.servo-form__submit:hover {
+    background: var(--esg-teal);
+}
+
+.servo-form__submit:focus-visible,
+.servo-controls__step:focus-visible {
+    outline: 2px solid var(--esg-teal);
+    outline-offset: 2px;
+}
+
+.servo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.servo-controls__step {
+    touch-action: none;
+    border: 1px solid var(--esg-mist);
+    border-radius: 0.75rem;
+    color: var(--esg-petrol);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.servo-controls__step:hover {
+    background: var(--esg-mist);
+}
+
+.servo-controls__display {
+    margin: 0;
+    border-radius: 0.75rem;
+    background: var(--esg-mist);
+    color: var(--esg-petrol);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.servo-controls__display strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.servo-card__status {
+    min-height: 1.25rem;
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .servo-form {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+}
+
+@media (min-width: 1024px) {
+    .servo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
