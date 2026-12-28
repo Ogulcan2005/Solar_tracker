@@ -9,6 +9,9 @@ use PhpMqtt\Client\Facades\MQTT;
 
 class ModeController extends Controller
 {
+    /**
+     * Valideert de gekozen modus, verstuurt deze via MQTT en bewaart de geslaagde opdracht in de sessie.
+     */
     public function setMode(Request $request): RedirectResponse
     {
         // Controleer of de gekozen modus geldig is.

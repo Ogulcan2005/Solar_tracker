@@ -12,6 +12,9 @@ class ListenForSolarTrackerStatus extends Command
 
     protected $description = 'Luistert naar de status van de Solar Tracker';
 
+    /**
+     * Ontvangt MQTT-statusberichten van de tracker en bewaart de modus in de cache.
+     */
     public function handle()
     {
         $this->info('Verbinden met EMQX...');

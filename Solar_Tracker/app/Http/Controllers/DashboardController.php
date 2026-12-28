@@ -10,6 +10,9 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
+    /**
+     * Laadt de dashboardgegevens en geeft de aangevraagde en bevestigde modus mee.
+     */
     public function __invoke(): View
     {
         $confirmedMode = $this->confirmedMode();
@@ -23,6 +26,9 @@ class DashboardController extends Controller
         ]);
     }
 
+    /**
+     * Bepaalt welke modus wordt geselecteerd: de laatst verstuurde opdracht of de bevestigde modus.
+     */
     private function selectedMode(?string $confirmedMode): ?string
     {
         $mode = session('solartracker_requested_mode');
@@ -32,6 +38,9 @@ class DashboardController extends Controller
             : $confirmedMode;
     }
 
+    /**
+     * Leest de laatst via MQTT ontvangen modus uit de cache en accepteert alleen bekende waarden.
+     */
     private function confirmedMode(): ?string
     {
         $mode = Cache::get('solartracker_status');
