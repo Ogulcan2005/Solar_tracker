@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use PhpMqtt\Client\Facades\MQTT;
 
 class ModeController extends Controller
 {
-    public function setMode(Request $request)
+    public function setMode(Request $request): RedirectResponse
     {
         // Controleer of de gekozen modus geldig is.
         $gegevens = $request->validate([
@@ -21,6 +22,8 @@ class ModeController extends Controller
                 'solartracker/mode',
                 $gegevens['mode']
             );
+
+            session(['solartracker_requested_mode' => $gegevens['mode']]);
 
             return back()->with(
                 'success',

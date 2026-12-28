@@ -12,12 +12,24 @@ class DashboardController extends Controller
 {
     public function __invoke(): View
     {
+        $confirmedMode = $this->confirmedMode();
+
         return view('dashboard', [
             'live' => $this->liveSnapshot(),
             'history' => $this->historySeries(),
             'log' => $this->measurementLog(),
-            'confirmedMode' => $this->confirmedMode(),
+            'confirmedMode' => $confirmedMode,
+            'selectedMode' => $this->selectedMode($confirmedMode),
         ]);
+    }
+
+    private function selectedMode(?string $confirmedMode): ?string
+    {
+        $mode = session('solartracker_requested_mode');
+
+        return is_string($mode) && in_array($mode, ['automatic', 'manual', 'digital', 'stop'], true)
+            ? $mode
+            : $confirmedMode;
     }
 
     private function confirmedMode(): ?string

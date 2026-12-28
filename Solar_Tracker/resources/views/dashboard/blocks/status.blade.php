@@ -33,20 +33,29 @@
 
                 <button
                     type="submit"
-                    aria-pressed="{{ $confirmedMode === $mode ? 'true' : 'false' }}"
+                    aria-pressed="{{ $selectedMode === $mode ? 'true' : 'false' }}"
                     @class([
                         'rounded-xl border-2 px-4 py-2 text-sm font-semibold',
                         $statusStyles[$button['style']],
-                        'ring-2 ring-[var(--esg-gold)] ring-offset-2' => $mode === $confirmedMode,
-                        'opacity-50' => $confirmedMode !== null && $mode !== $confirmedMode,
+                        'ring-2 ring-[var(--esg-gold)] ring-offset-2' => $mode === $selectedMode,
+                        'opacity-50' => $selectedMode !== null && $mode !== $selectedMode,
                     ])
                 >
-                    @if ($confirmedMode === $mode) ✓ @endif
+                    @if ($selectedMode === $mode) ✓ @endif
                     {{ $button['label'] }}
                 </button>
             </form>
         @endforeach
     </div>
+    @if ($selectedMode !== null && $selectedMode !== $confirmedMode)
+        <p class="mt-3 text-sm text-[var(--esg-teal)]" role="status">
+            De gekozen modus is verstuurd, maar nog niet bevestigd door de tracker.
+        </p>
+    @elseif ($confirmedMode !== null)
+        <p class="mt-3 text-sm text-[var(--esg-teal)]" role="status">
+            De tracker heeft de gekozen modus bevestigd.
+        </p>
+    @endif
     <p class="mt-4 rounded-xl bg-[var(--esg-mist)] px-4 py-3 text-sm text-[var(--esg-petrol)]">
         <strong>Nu:</strong> {{ $statusHelp[$currentStatus] ?? '' }}
     </p>
