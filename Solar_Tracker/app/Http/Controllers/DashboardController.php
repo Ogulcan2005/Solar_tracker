@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\SolarMeasurement;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -15,7 +16,17 @@ class DashboardController extends Controller
             'live' => $this->liveSnapshot(),
             'history' => $this->historySeries(),
             'log' => $this->measurementLog(),
+            'confirmedMode' => $this->confirmedMode(),
         ]);
+    }
+
+    private function confirmedMode(): ?string
+    {
+        $mode = Cache::get('solartracker_status');
+
+        return is_string($mode) && in_array($mode, ['automatic', 'manual', 'digital', 'stop'], true)
+            ? $mode
+            : null;
     }
 
     /**

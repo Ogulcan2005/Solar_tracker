@@ -9,23 +9,27 @@
         'storing' => 'bg-[#fee2e2] text-[#991b1b] border-[#fca5a5]',
         'veilige_stand' => 'bg-[#e0f2fe] text-[#075985] border-[#7dd3fc]',
     ];
+
     $statusLabels = [
         'actief' => 'Actief',
         'handmatig' => 'Handmatig',
         'storing' => 'Storing',
         'veilige_stand' => 'Veilige stand',
     ];
+
     $statusHelp = [
         'actief' => 'Het paneel volgt automatisch de zon.',
         'handmatig' => 'Jij stuurt de positie handmatig aan.',
         'storing' => 'Er is een probleem — controleer het systeem.',
         'veilige_stand' => 'Het paneel staat veilig stil (bijv. bij storm).',
     ];
+
     $currentStatus = $live['status'];
 @endphp
 
 @section('content')
     @include('dashboard.blocks.intro')
+
     @include('dashboard.blocks.status')
     @include('dashboard.blocks.position')
     @include('dashboard.blocks.energy')

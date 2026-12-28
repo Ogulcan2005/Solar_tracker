@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ModeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServoController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/servo', [ServoController::class, 'index'])->name('servo.index');
     Route::post('/servo/move', [ServoController::class, 'move'])->name('servo.move');
+
+    // Solar Tracker modus wijzigen
+    Route::post('/dashboard/mode', [ModeController::class, 'setMode'])
+        ->name('dashboard.mode');
 });
 
 require __DIR__.'/auth.php';
