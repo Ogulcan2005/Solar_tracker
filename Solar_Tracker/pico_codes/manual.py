@@ -10,19 +10,18 @@ knop_rechts = Pin(17, Pin.IN, Pin.PULL_UP)
 knop_omhoog = Pin(18, Pin.IN, Pin.PULL_UP)
 knop_omlaag = Pin(19, Pin.IN, Pin.PULL_UP)
 
-# Beginstanden
-hoek1 = 90
-hoek2 = 0
+# Beginstanden (gelijk aan digital.py en automatic.py)
+hoek1 = 0    # Servo 1 (GP15): Kantelen (0 - 35 graden)
+hoek2 = 90   # Servo 2 (GP14): Draaien links/rechts (0 - 180 graden)
 
 laatste_tijd = 0
 
-
 # Servo naar een hoek bewegen
 def servo_naar(servo, hoek):
-    pulse_us = 500 + (hoek / 180) * 2000
-    duty = int(pulse_us * 65535 / 20000)
-    servo.duty_u16(duty)
-
+    if servo is not None:
+        pulse_us = 500 + (hoek / 180) * 2000
+        duty = int(pulse_us * 65535 / 20000)
+        servo.duty_u16(duty)
 
 # Handmatige stand starten
 def start():
@@ -36,14 +35,14 @@ def start():
     servo2 = PWM(Pin(14))
     servo2.freq(50)
 
-    hoek1 = 90
-    hoek2 = 0
+    hoek1 = 0
+    hoek2 = 90
 
     servo_naar(servo1, hoek1)
     servo_naar(servo2, hoek2)
+    print(f"Startpositie -> Servo 1: {hoek1}° | Servo 2: {hoek2}°")
 
     laatste_tijd = ticks_ms()
-
 
 # Handmatige stand uitvoeren
 def update():
@@ -54,24 +53,37 @@ def update():
     if ticks_diff(tijd, laatste_tijd) < 100:
         return
 
+    # Links / Rechts bestuurt Servo 2 (GP14, 0 - 180 graden)
     if knop_links.value() == 0:
-        hoek1 = max(0, hoek1 - 1)
-        servo_naar(servo1, hoek1)
+        nieuwe_hoek = max(0, hoek2 - 1)
+        if nieuwe_hoek != hoek2:
+            hoek2 = nieuwe_hoek
+            servo_naar(servo2, hoek2)
+            print(f"Servo 2 (draaien) staat nu op: {hoek2}°")
 
     elif knop_rechts.value() == 0:
-        hoek1 = min(180, hoek1 + 1)
-        servo_naar(servo1, hoek1)
+        nieuwe_hoek = min(180, hoek2 + 1)
+        if nieuwe_hoek != hoek2:
+            hoek2 = nieuwe_hoek
+            servo_naar(servo2, hoek2)
+            print(f"Servo 2 (draaien) staat nu op: {hoek2}°")
 
+    # Omhoog / Omlaag bestuurt Servo 1 (GP15, 0 - 35 graden)
     elif knop_omhoog.value() == 0:
-        hoek2 = min(35, hoek2 + 1)
-        servo_naar(servo2, hoek2)
+        nieuwe_hoek = min(35, hoek1 + 1)
+        if nieuwe_hoek != hoek1:
+            hoek1 = nieuwe_hoek
+            servo_naar(servo1, hoek1)
+            print(f"Servo 1 (kantelen) staat nu op: {hoek1}°")
 
     elif knop_omlaag.value() == 0:
-        hoek2 = max(0, hoek2 - 1)
-        servo_naar(servo2, hoek2)
+        nieuwe_hoek = max(0, hoek1 - 1)
+        if nieuwe_hoek != hoek1:
+            hoek1 = nieuwe_hoek
+            servo_naar(servo1, hoek1)
+            print(f"Servo 1 (kantelen) staat nu op: {hoek1}°")
 
     laatste_tijd = tijd
-
 
 # Handmatige stand stoppen
 def stop():
@@ -86,3 +98,5 @@ def stop():
         servo2 = None
 
     print("Handmatige stand gestopt")
+
+
