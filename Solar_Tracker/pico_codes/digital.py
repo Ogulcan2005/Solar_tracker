@@ -4,11 +4,11 @@ servo1 = None
 servo2 = None
 
 # Huidige hoeken
-hoek1 = 0
+hoek1 = 35
 hoek2 = 90
 
 # Gewenste hoeken
-doel1 = 0
+doel1 = 35
 doel2 = 90
 
 
@@ -33,10 +33,10 @@ def start():
     servo2 = PWM(Pin(14))
     servo2.freq(50)
 
-    hoek1 = 0
+    hoek1 = 35
     hoek2 = 90
 
-    doel1 = 0
+    doel1 = 35
     doel2 = 90
 
     servo_naar(servo1, hoek1)

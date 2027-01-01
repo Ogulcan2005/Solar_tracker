@@ -11,7 +11,7 @@ knop_omhoog = Pin(18, Pin.IN, Pin.PULL_UP)
 knop_omlaag = Pin(19, Pin.IN, Pin.PULL_UP)
 
 # Beginstanden (gelijk aan digital.py en automatic.py)
-hoek1 = 0    # Servo 1 (GP15): Kantelen (0 - 35 graden)
+hoek1 = 35    # Servo 1 (GP15): Kantelen (0 - 35 graden)
 hoek2 = 90   # Servo 2 (GP14): Draaien links/rechts (0 - 180 graden)
 
 laatste_tijd = 0
@@ -35,7 +35,7 @@ def start():
     servo2 = PWM(Pin(14))
     servo2.freq(50)
 
-    hoek1 = 0
+    hoek1 = 35
     hoek2 = 90
 
     servo_naar(servo1, hoek1)

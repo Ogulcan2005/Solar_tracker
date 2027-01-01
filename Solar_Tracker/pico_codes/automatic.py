@@ -13,7 +13,7 @@ INTERVAL_SECONDEN = 60
 servo1 = None
 servo2 = None
 
-hoek1 = 0
+hoek1 = 35
 doel1 = 35
 hoek2 = 90
 doel2 = 90
@@ -56,7 +56,7 @@ def start():
     servo2 = PWM(Pin(SERVO2_PIN))
     servo2.freq(50)
 
-    hoek1 = 0
+    hoek1 = 35
     doel1 = 35
 
     hoek2 = 90

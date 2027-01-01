@@ -32,7 +32,7 @@
                         class="mt-1 w-full rounded-xl border border-[var(--esg-mist)] px-3 py-2 text-[var(--esg-petrol)] focus:border-[var(--esg-teal)] focus:outline-none focus:ring-2 focus:ring-[var(--esg-teal)]/20"
                         type="number"
                         data-hoek
-                        value="0"
+                        value="35"
                         min="0"
                         max="35"
                         required
